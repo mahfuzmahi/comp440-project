@@ -1,14 +1,19 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
-# import mysql.connector
-# from mysql.connector import Error
-# import bcrypt
+import mysql.connector
+from mysql.connector import Error
+import bcrypt
+
+from config import db_config
 
 # main gui class
 class UserSystemApp:
 
     def __init__(self, root):
         self.root = root
+
+        # store connection details
+        self.db_config = db_config
 
         # basic window setup
         self.root.title("User Registration System")
@@ -131,8 +136,48 @@ class UserSystemApp:
             messagebox.showerror("Email Error", "Please enter a valid email.")
             return
 
+        if len(phone) != 10:
+            messagebox.showerror("Phone Number Error", "Please enter a valid phone number.")
+            return
+
         # hash the password before saving it
-        # hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+        hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
+        # database insertion
+        try:
+            connection = mysql.connector.connect(**self.db_config)
+            cursor = connection.cursor()
+
+            # prevent SQL injection
+            query = """
+                INSERT INTO user (username, password, firstName, lastName, email, phone) 
+                VALUES (%s, %s, %s, %s, %s, %s)
+            """
+
+            values = (username, hashed_password, first_name, last_name, email, phone)
+
+            # save changes
+            cursor.execute(query, values)
+            connection.commit()
+
+            # return to login
+            messagebox.showinfo("Success", "Account created successfully!")
+            self.show_login_page()
+
+        except mysql.connector.IntegrityError as err:
+            # 1062 duplicate error
+            if err.errno == 1062:
+                messagebox.showerror("Signup Failed", "Username, Email, or Phone already exists. Please use different information.")
+            else:
+                messagebox.showerror("Database Error", f"An error occurred: {err}")
+        except Error as e:
+            messagebox.showerror("Database Error", f"Failed to connect: {e}")
+        finally:
+            #close connection
+            if 'connection' in locals() and connection.is_connected():
+                cursor.close()
+                connection.close()
+
 
     def show_home_page(self, user):
         # show the page after a successful login
