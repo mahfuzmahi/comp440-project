@@ -154,11 +154,19 @@ class UserSystemApp:
             messagebox.showwarning("Missing Information", "Please complete all fields.")
             return
 
+        if len(username) > 50 or len(first_name) > 50 or len(last_name) > 50:
+            messagebox.showerror("Usernames and names cannot exceed 50 characters.")
+            return
+
+        if len(email) > 100:
+            messagebox.showerror("email address cannot exceed 100 characters.")
+            return
+
         if password != confirm_password:
             messagebox.showerror("Password Error", "Passwords do not match.")
             return
 
-        if len(password) < 12:
+        if len(password) < 12 or not password.strip():
             messagebox.showerror("Password Error", "Password must be at least 12 characters.")
             return
 
@@ -215,7 +223,16 @@ class UserSystemApp:
         except mysql.connector.IntegrityError as err:
             # 1062 duplicate error
             if err.errno == 1062:
-                messagebox.showerror("Signup Failed", "Username, Email, or Phone already exists. Please use different information.")
+                error_string = str(err).lower()
+                # Check which key caused the error
+                if 'primary' in error_string:
+                    messagebox.showerror("Signup Failed", "This Username is already taken.")
+                elif 'email' in error_string:
+                    messagebox.showerror("Signup Failed", "This Email address is already registered.")
+                elif 'phone' in error_string:
+                    messagebox.showerror("Signup Failed", "This Phone number is already registered.")
+                else:
+                    messagebox.showerror("Signup Failed",  "Duplicate entry detected. Please use different information.")
             else:
                 messagebox.showerror("Database Error", f"An error occurred: {err}")
         except Error as e:
