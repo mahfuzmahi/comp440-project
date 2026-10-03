@@ -77,6 +77,36 @@ class UserSystemApp:
             messagebox.showwarning("Missing Information", "Please enter your username and password.")
             return
 
+        # check login information
+        try:
+            connection = mysql.connector.connect(**self.db_config)
+            cursor = connection.cursor(dictionary=True)
+
+            # prevent SQL injection
+            query = """
+                SELECT * FROM user WHERE username = %s
+            """
+
+            values = (username,)
+            cursor.execute(query, values)
+            user = cursor.fetchone()
+
+            # check the password before logging in
+            if user is not None and bcrypt.checkpw(password.encode("utf-8"), user["password"].encode("utf-8")):
+                self.show_home_page(user)
+            else:
+                messagebox.showerror("Login Failed", "Invalid username or password.")
+        except Error as e:
+            messagebox.showerror("Database Error", f"An error occurred: {e}")
+        except ValueError:
+            messagebox.showerror("Login Failed", "Invalid username or password.")
+        finally:
+            # close connection
+            if 'connection' in locals() and connection.is_connected():
+                if 'cursor' in locals():
+                    cursor.close()
+                connection.close()
+
     def show_signup_page(self):
         self.clear_window()
 
@@ -132,11 +162,29 @@ class UserSystemApp:
             messagebox.showerror("Password Error", "Password must be at least 12 characters.")
             return
 
-        if "@" not in email:
+        # reject oversized passwords before hashing
+        if len(password.encode("utf-8")) > 72:
+            messagebox.showerror("Password Error", "Password is too long. Please use a shorter password.")
+            return
+        
+        # make sure that an email has a name before @ and a domain with a . with text on both sides.
+        domain = email.split("@")[-1]
+
+        if (
+            email.count("@") != 1
+            or email.startswith("@")
+            or "." not in domain
+            or domain.startswith(".")
+            or domain.endswith(".")
+            or ".." in email
+            or any(char.isspace() for char in email)
+            or any(not char.isalnum() and char not in ".-" for char in domain)
+            or any(part.startswith("-") or part.endswith("-") for part in domain.split("."))
+        ):
             messagebox.showerror("Email Error", "Please enter a valid email.")
             return
 
-        if len(phone) != 10:
+        if len(phone) != 10 or not phone.isdigit():
             messagebox.showerror("Phone Number Error", "Please enter a valid phone number.")
             return
 
@@ -175,9 +223,9 @@ class UserSystemApp:
         finally:
             #close connection
             if 'connection' in locals() and connection.is_connected():
-                cursor.close()
+                if 'cursor' in locals():
+                    cursor.close()
                 connection.close()
-
 
     def show_home_page(self, user):
         # show the page after a successful login
