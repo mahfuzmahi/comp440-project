@@ -5,7 +5,7 @@ from decimal import Decimal, InvalidOperation
 import re
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, add_field
+from ui import make_label, add_field, make_table
 
 # max price
 MAX_PRICE = Decimal("99999999.99")
@@ -30,6 +30,28 @@ def check_price(price_text):
 
     messagebox.showerror("Price Error", "Please enter a valid price.")
     return None
+
+# check if category name is valid
+def check_category(category):
+    if not re.fullmatch(r"[a-z]+", category) or len(category) > 50:
+        messagebox.showerror("Category Error", "Each category must be one lowercase word.")
+        return False
+    return True
+
+# check the categories
+def parse_categories(categories_text):
+    categories = []
+
+    for word in categories_text.split(","):
+        category = word.strip().lower()
+
+        if not check_category(category):
+            return None
+
+        # avoid adding the same category twice
+        if category not in categories:
+            categories.append(category)
+    return categories
 
 # get the selected item
 def get_selected_item_id(app):
@@ -84,22 +106,13 @@ def add_item(app):
     if price is None:
         return
 
-    # check the categories
-    categories = []
-
-    for word in categories_text.split(","):
-        category = word.strip().lower()
-
-        if not re.fullmatch(r"[a-z]+", category) or len(category) > 50:
-            messagebox.showerror("Category Error", "Each category must be one lowercase word.")
-            return
-
-        # avoid adding the same category twice
-        if category not in categories:
-            categories.append(category)
+    categories = parse_categories(categories_text)
+    if categories is None:
+        return
 
     connection = None
     cursor = None
+
     try:
         connection = get_connection()
         cursor = connection.cursor()
@@ -147,14 +160,7 @@ def show_my_items_page(app):
     make_label(app.container, "My Items", font=("Arial", 22, "bold")).pack(pady=(10, 20))
 
     # table to show the user's items
-    column_ids = [col for col, _, _ in ITEM_COLUMNS]
-    app.items_tree = ttk.Treeview(app.container, columns=column_ids, show="headings", height=10)
-
-    for col, heading, width in ITEM_COLUMNS:
-        app.items_tree.heading(col, text=heading)
-        app.items_tree.column(col, width=width)
-
-    app.items_tree.pack(pady=10)
+    app.items_tree = make_table(app.container, ITEM_COLUMNS, height=10)
 
     # load the items from the database
     load_my_items(app)
@@ -225,6 +231,7 @@ def update_item_price(app):
 
     connection = None
     cursor = None
+
     try:
         connection = get_connection()
         cursor = connection.cursor()
@@ -270,6 +277,7 @@ def delete_item(app):
 
     connection = None
     cursor = None
+    
     try:
         connection = get_connection()
         cursor = connection.cursor()

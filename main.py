@@ -3,6 +3,7 @@ from tkinter import ttk
 
 from auth import show_login_page
 from items import show_add_item_page, show_my_items_page
+from categories import show_manage_categories_page, show_category_search_page
 from ui import make_label
 
 # main gui class
@@ -55,6 +56,10 @@ class UserSystemApp:
         # item management buttons
         ttk.Button(self.container, text="Add New Item", width=20, command=lambda: show_add_item_page(self)).pack(pady=10)
         ttk.Button(self.container, text="My Items", width=20, command=lambda: show_my_items_page(self)).pack(pady=10)
+
+        # category buttons
+        ttk.Button(self.container, text="Manage Categories", width=20, command=lambda: show_manage_categories_page(self)).pack(pady=10)
+        ttk.Button(self.container, text="Search by Category", width=20, command=lambda: show_category_search_page(self)).pack(pady=10)
         ttk.Button(self.container, text="Logout", width=20, command=self.logout).pack(pady=30)
 
     def logout(self):
