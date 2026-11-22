@@ -2,6 +2,8 @@ import tkinter as tk
 from tkinter import ttk
 
 from auth import show_login_page
+from items import show_add_item_page, show_my_items_page
+from ui import make_label
 
 # main gui class
 class UserSystemApp:
@@ -44,14 +46,16 @@ class UserSystemApp:
 
         user = self.current_user
 
-        tk.Label(self.container, text="Welcome!", font=("Arial", 24, "bold"), bg="white", fg="black").pack(pady=(30, 20))
-        tk.Label(self.container, text="Hello " + user["firstName"] + " " + user["lastName"], bg="white", fg="black").pack(pady=10)
-        tk.Label(self.container, text="Username: " + user["username"], bg="white", fg="black").pack(pady=5)
-        tk.Label(self.container, text="Email: " + user["email"], bg="white", fg="black").pack(pady=5)
-        tk.Label(self.container, text="Phone: " + user["phone"], bg="white", fg="black").pack(pady=5)
+        make_label(self.container, "Welcome!", font=("Arial", 24, "bold")).pack(pady=(30, 20))
+        make_label(self.container, f"Hello {user['firstName']} {user['lastName']}").pack(pady=10)
+        make_label(self.container, f"Username: {user['username']}").pack(pady=5)
+        make_label(self.container, f"Email: {user['email']}").pack(pady=5)
+        make_label(self.container, f"Phone: {user['phone']}").pack(pady=5)
 
-        logout_button = ttk.Button(self.container, text="Logout", width=20, command=self.logout)
-        logout_button.pack(pady=30)
+        # item management buttons
+        ttk.Button(self.container, text="Add New Item", width=20, command=lambda: show_add_item_page(self)).pack(pady=10)
+        ttk.Button(self.container, text="My Items", width=20, command=lambda: show_my_items_page(self)).pack(pady=10)
+        ttk.Button(self.container, text="Logout", width=20, command=self.logout).pack(pady=30)
 
     def logout(self):
         # clear the logged in user
