@@ -3,8 +3,9 @@ from tkinter import messagebox, ttk
 from mysql.connector import Error
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, add_field, make_table
-from items import ITEM_COLUMNS, load_my_items, get_selected_item_id, check_category, parse_categories
+from ui import make_label, add_field, make_table, get_selected_item_id
+from items import ITEM_COLUMNS, load_my_items
+from validation import check_category, parse_categories
 
 # columns for the search results table
 RESULT_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("seller", "Seller", 125)]

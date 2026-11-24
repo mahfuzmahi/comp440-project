@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 # create a label
 def make_label(parent, text, **options):
@@ -24,3 +24,12 @@ def make_table(parent, columns, height):
 
     tree.pack(pady=10)
     return tree
+
+# get the selected item
+def get_selected_item_id(tree):
+    selected = tree.selection()
+
+    if not selected:
+        messagebox.showwarning("Select Item", "Please select an item first.")
+        return None
+    return tree.item(selected[0], "values")[0]

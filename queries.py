@@ -5,7 +5,7 @@ from datetime import date
 
 from database import get_connection, close_connection
 from ui import make_label, add_field, make_table
-from items import check_category
+from validation import check_category
 
 # titles for the six queries
 QUERY_TITLES = {

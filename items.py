@@ -1,60 +1,13 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 from mysql.connector import Error
-from decimal import Decimal, InvalidOperation
-import re
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, add_field, make_table
-
-# max price
-MAX_PRICE = Decimal("99999999.99")
+from ui import make_label, add_field, make_table, get_selected_item_id
+from validation import check_price, parse_categories
 
 # table columns
 ITEM_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("categories", "Categories", 125)]
-
-# check if the price is valid
-def check_price(price_text):
-    try:
-        price = Decimal(price_text.strip())
-        if price.is_finite() and 0 <= price <= MAX_PRICE and price == price.quantize(Decimal("0.01")):
-            return price
-    except (InvalidOperation, ValueError):
-        pass
-
-    messagebox.showerror("Price Error", "Please enter a valid price.")
-    return None
-
-# check if category name is valid
-def check_category(category):
-    if not re.fullmatch(r"[a-z]+", category) or len(category) > 50:
-        messagebox.showerror("Category Error", "Each category must be one lowercase word.")
-        return False
-    return True
-
-# check the categories
-def parse_categories(categories_text):
-    categories = []
-
-    for word in categories_text.split(","):
-        category = word.strip().lower()
-
-        if not check_category(category):
-            return None
-
-        # avoid adding the same category twice
-        if category not in categories:
-            categories.append(category)
-    return categories
-
-# get the selected item
-def get_selected_item_id(tree):
-    selected = tree.selection()
-
-    if not selected:
-        messagebox.showwarning("Select Item", "Please select an item first.")
-        return None
-    return tree.item(selected[0], "values")[0]
 
 # show the page for adding a new item
 def show_add_item_page(app):

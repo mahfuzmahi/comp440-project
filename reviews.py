@@ -3,8 +3,7 @@ from tkinter import messagebox, ttk
 from mysql.connector import Error, IntegrityError
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, make_table
-from items import get_selected_item_id
+from ui import make_label, make_table, get_selected_item_id
 
 # rating options
 RATINGS = ["Excellent", "Good", "Fair", "Poor"]
