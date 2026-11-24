@@ -11,13 +11,7 @@ from ui import make_label, add_field, make_table
 MAX_PRICE = Decimal("99999999.99")
 
 # table columns
-ITEM_COLUMNS = [
-    ("itemID", "ID", 45),
-    ("title", "Title", 115),
-    ("price", "Price", 70),
-    ("datePosted", "Date", 85),
-    ("categories", "Categories", 125),
-]
+ITEM_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("categories", "Categories", 125)]
 
 # check if the price is valid
 def check_price(price_text):
@@ -54,14 +48,13 @@ def parse_categories(categories_text):
     return categories
 
 # get the selected item
-def get_selected_item_id(app):
-    selected = app.items_tree.selection()
+def get_selected_item_id(tree):
+    selected = tree.selection()
 
     if not selected:
         messagebox.showwarning("Select Item", "Please select an item first.")
         return None
-
-    return app.items_tree.item(selected[0], "values")[0]
+    return tree.item(selected[0], "values")[0]
 
 # show the page for adding a new item
 def show_add_item_page(app):
@@ -214,7 +207,7 @@ def load_my_items(app):
 
 def update_item_price(app):
     # get the selected item
-    item_id = get_selected_item_id(app)
+    item_id = get_selected_item_id(app.items_tree)
     if item_id is None:
         return
 
@@ -267,7 +260,7 @@ def update_item_price(app):
 
 def delete_item(app):
     # get the selected item
-    item_id = get_selected_item_id(app)
+    item_id = get_selected_item_id(app.items_tree)
     if item_id is None:
         return
 

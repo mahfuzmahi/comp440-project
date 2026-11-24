@@ -7,13 +7,7 @@ from ui import make_label, add_field, make_table
 from items import ITEM_COLUMNS, load_my_items, get_selected_item_id, check_category, parse_categories
 
 # columns for the search results table
-RESULT_COLUMNS = [
-    ("itemID", "ID", 45),
-    ("title", "Title", 115),
-    ("price", "Price", 70),
-    ("datePosted", "Date", 85),
-    ("seller", "Seller", 125),
-]
+RESULT_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("seller", "Seller", 125)]
 
 # check if the user owns the item
 def is_item_owner(cursor, item_id, username):
@@ -48,7 +42,7 @@ def show_manage_categories_page(app):
 
 # add categories to an existing item
 def add_categories_to_item(app):
-    item_id = get_selected_item_id(app)
+    item_id = get_selected_item_id(app.items_tree)
     if item_id is None:
         return
 
@@ -98,7 +92,7 @@ def add_categories_to_item(app):
 
 # remove a category from an existing item
 def remove_category_from_item(app):
-    item_id = get_selected_item_id(app)
+    item_id = get_selected_item_id(app.items_tree)
     if item_id is None:
         return
 

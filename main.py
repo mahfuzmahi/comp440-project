@@ -4,6 +4,8 @@ from tkinter import ttk
 from auth import show_login_page
 from items import show_add_item_page, show_my_items_page
 from categories import show_manage_categories_page, show_category_search_page
+from reviews import show_reviews_page
+from queries import show_queries_page
 from ui import make_label
 
 # main gui class
@@ -17,7 +19,7 @@ class UserSystemApp:
 
         # basic window setup
         self.root.title("User Registration System")
-        self.root.geometry("500x600")
+        self.root.geometry("500x650")
         self.root.resizable(True, True)
         self.root.configure(bg="white")
 
@@ -60,6 +62,13 @@ class UserSystemApp:
         # category buttons
         ttk.Button(self.container, text="Manage Categories", width=20, command=lambda: show_manage_categories_page(self)).pack(pady=10)
         ttk.Button(self.container, text="Search by Category", width=20, command=lambda: show_category_search_page(self)).pack(pady=10)
+
+        # review button
+        ttk.Button(self.container, text="Item Reviews", width=20, command=lambda: show_reviews_page(self)).pack(pady=10)
+
+        # query button
+        ttk.Button(self.container, text="Queries", width=20, command=lambda: show_queries_page(self)).pack(pady=10)
+
         ttk.Button(self.container, text="Logout", width=20, command=self.logout).pack(pady=30)
 
     def logout(self):
