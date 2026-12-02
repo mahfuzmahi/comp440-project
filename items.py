@@ -7,7 +7,14 @@ from ui import make_label, add_field, make_table, get_selected_item_id
 from validation import check_price, parse_categories
 
 # table columns
-ITEM_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("categories", "Categories", 125)]
+ITEM_COLUMNS = [
+    ("itemID", "ID", 40),
+    ("title", "Title", 170),
+    ("description", "Description", 280),
+    ("price", "Price", 70),
+    ("datePosted", "Date", 85),
+    ("categories", "Categories", 135),
+]
 
 # show the page for adding a new item
 def show_add_item_page(app):
@@ -136,12 +143,12 @@ def load_my_items(app):
         # get items posted by the logged in user
         cursor.execute(
             """
-            SELECT i.itemID, i.title, i.price, i.datePosted,
+            SELECT i.itemID, i.title, i.description, i.price, i.datePosted,
                    GROUP_CONCAT(ic.categoryName ORDER BY ic.categoryName SEPARATOR ', ') AS categories
             FROM item i
             LEFT JOIN item_category ic ON i.itemID = ic.itemID
             WHERE i.seller = %s
-            GROUP BY i.itemID, i.title, i.price, i.datePosted
+            GROUP BY i.itemID, i.title, i.description, i.price, i.datePosted
             ORDER BY i.itemID DESC
             """,
             (app.current_user["username"],),
@@ -150,7 +157,7 @@ def load_my_items(app):
         # display each item in the table
         for item in cursor.fetchall():
             app.items_tree.insert("", "end", values=(
-                item["itemID"], item["title"], item["price"], item["datePosted"], item["categories"]
+                item["itemID"], item["title"], item["description"], item["price"], item["datePosted"], item["categories"]
             ))
     except Error as e:
         messagebox.showerror("Database Error", f"An error occurred: {e}")

@@ -19,7 +19,7 @@ class UserSystemApp:
 
         # basic window setup
         self.root.title("User Registration System")
-        self.root.geometry("500x650")
+        self.root.geometry("850x650")
         self.root.resizable(True, True)
         self.root.configure(bg="white")
 

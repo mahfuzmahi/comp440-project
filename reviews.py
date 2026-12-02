@@ -9,7 +9,7 @@ from ui import make_label, make_table, get_selected_item_id
 RATINGS = ["Excellent", "Good", "Fair", "Poor"]
 
 # columns for the items table
-REVIEW_ITEM_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 140), ("seller", "Seller", 120), ("price", "Price", 80)]
+REVIEW_ITEM_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 140), ("description", "Description", 240), ("seller", "Seller", 120), ("price", "Price", 80)]
 
 # columns for the reviews table
 REVIEW_COLUMNS = [("reviewer", "Reviewer", 100), ("rating", "Rating", 75), ("reviewText", "Comment", 170), ("reviewDate", "Date", 90)]
@@ -59,7 +59,7 @@ def load_review_items(app):
         # get all items
         cursor.execute(
             """
-            SELECT itemID, title, seller, price
+            SELECT itemID, title, description, seller, price
             FROM item
             ORDER BY itemID DESC
             """
@@ -68,7 +68,7 @@ def load_review_items(app):
         # display the items
         for item in cursor.fetchall():
             app.review_items_tree.insert("", "end", values=(
-                item["itemID"], item["title"], item["seller"], item["price"]
+                item["itemID"], item["title"], item["description"], item["seller"], item["price"]
             ))
     except Error as e:
         messagebox.showerror("Database Error", f"An error occurred: {e}")

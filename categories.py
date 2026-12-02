@@ -8,7 +8,7 @@ from items import ITEM_COLUMNS, load_my_items
 from validation import check_category, parse_categories
 
 # columns for the search results table
-RESULT_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("price", "Price", 70), ("datePosted", "Date", 85), ("seller", "Seller", 125)]
+RESULT_COLUMNS = [("itemID", "ID", 45), ("title", "Title", 115), ("description", "Description", 240), ("price", "Price", 70), ("datePosted", "Date", 85), ("seller", "Seller", 125)]
 
 # check if the user owns the item
 def is_item_owner(cursor, item_id, username):
@@ -200,7 +200,7 @@ def search_items_by_category(app):
         # find all items in the selected category
         cursor.execute(
             """
-            SELECT i.itemID, i.title, i.price, i.datePosted, i.seller
+            SELECT i.itemID, i.title, i.description, i.price, i.datePosted, i.seller
             FROM item i
             JOIN item_category ic ON i.itemID = ic.itemID
             WHERE ic.categoryName = %s
@@ -213,7 +213,7 @@ def search_items_by_category(app):
         # display the matching items
         for item in results:
             app.category_results_tree.insert("", "end", values=(
-                item["itemID"], item["title"], item["price"], item["datePosted"], item["seller"]
+                item["itemID"], item["title"], item["description"], item["price"], item["datePosted"], item["seller"]
             ))
 
         if not results:
