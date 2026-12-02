@@ -6,6 +6,26 @@
 
 **Demo Video:** [Click here](https://youtu.be/DyyGSjd9ZS8)
 
+## Project structure
+
+```
+comp440-project/
+├── main.py         # starts the app and shows the home page
+├── auth.py         # sign up and login
+├── items.py        # add items, change price, delete items
+├── categories.py   # add or remove categories, search by category
+├── reviews.py      # write reviews and see an item's reviews
+├── queries.py      # the six queries from Part 6
+├── validation.py   # checks for price and category input
+├── ui.py           # small helpers for labels, fields and tables
+├── database.py     # connects to MySQL
+├── schema.sql      # creates the database, tables and triggers
+├── config.py*      # MySQL login settings
+└── README.md
+```
+
+\* `config.py` isn't included in the repo since it holds your MySQL password. See Setup Instructions for how to make it.
+
 ## Setup Instructions
 
 ### 1. Database Initialization

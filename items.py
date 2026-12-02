@@ -3,7 +3,7 @@ from tkinter import messagebox, ttk
 from mysql.connector import Error
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, add_field, make_table, get_selected_item_id
+from ui import make_label, add_field, make_table, make_text, get_selected_item_id
 from validation import check_price, parse_categories
 
 # table columns
@@ -29,7 +29,7 @@ def show_add_item_page(app):
     app.item_title = add_field(form, 0, "Title:")
 
     make_label(form, "Description:").grid(row=1, column=0, padx=10, pady=10)
-    app.item_description = tk.Text(form, width=23, height=5)
+    app.item_description = make_text(form, height=5)
     app.item_description.grid(row=1, column=1, pady=10)
 
     app.item_price = add_field(form, 2, "Price:")

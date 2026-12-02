@@ -13,6 +13,15 @@ def add_field(form, row, text, **entry_options):
     entry.grid(row=row, column=1, pady=10)
     return entry
 
+# create a multi-line text box that looks like the other input boxes
+def make_text(parent, height):
+    return tk.Text(
+        parent, width=30, height=height, font="TkTextFont",
+        bg="white", fg="black", insertbackground="black",
+        relief="flat", highlightthickness=1,
+        highlightbackground="gray", highlightcolor="black",
+    )
+
 # create a table with the columns
 def make_table(parent, columns, height):
     column_ids = [col for col, _, _ in columns]

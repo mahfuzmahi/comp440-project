@@ -3,7 +3,7 @@ from tkinter import messagebox, ttk
 from mysql.connector import Error, IntegrityError
 
 from database import get_connection, rollback, close_connection
-from ui import make_label, make_table, get_selected_item_id
+from ui import make_label, make_table, make_text, get_selected_item_id
 
 # rating options
 RATINGS = ["Excellent", "Good", "Fair", "Poor"]
@@ -36,7 +36,7 @@ def show_reviews_page(app):
     app.review_rating.grid(row=0, column=1, pady=10)
 
     make_label(form, "Comment:").grid(row=1, column=0, padx=10, pady=10)
-    app.review_text = tk.Text(form, width=23, height=4)
+    app.review_text = make_text(form, height=4)
     app.review_text.grid(row=1, column=1, pady=10)
 
     ttk.Button(app.container, text="Submit Review", width=20, command=lambda: submit_review(app)).pack(pady=5)
